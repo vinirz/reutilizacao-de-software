@@ -6,7 +6,7 @@ import org.springframework.stereotype.Component;
 import java.util.logging.Logger;
 
 @Component
-public class StripePaymentAdapter implements PaymentService {
+public class StripePaymentAdapter implements IPaymentService {
 
     private static final Logger logger = Logger.getLogger(StripePaymentAdapter.class.getName());
 

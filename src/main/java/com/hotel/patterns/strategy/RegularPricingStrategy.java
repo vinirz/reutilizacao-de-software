@@ -3,7 +3,7 @@ package com.hotel.patterns.strategy;
 import java.time.LocalDate;
 import java.util.logging.Logger;
 
-public class RegularPricingStrategy implements PricingStrategy {
+public class RegularPricingStrategy implements IPricingStrategy {
 
     private static final Logger logger = Logger.getLogger(RegularPricingStrategy.class.getName());
 

@@ -11,7 +11,7 @@ public class RoomFactoryTest {
 
     @Test
     void testStandardRoomFactory() {
-        RoomFactory factory = new StandardRoomFactory();
+        IRoomFactory factory = new StandardRoomFactory();
         Room room = factory.createRoom("101");
 
         assertEquals(RoomType.STANDARD, room.getType());
@@ -22,7 +22,7 @@ public class RoomFactoryTest {
 
     @Test
     void testDeluxeRoomFactory() {
-        RoomFactory factory = new DeluxeRoomFactory();
+        IRoomFactory factory = new DeluxeRoomFactory();
         Room room = factory.createRoom("201");
 
         assertEquals(RoomType.DELUXE, room.getType());
@@ -32,7 +32,7 @@ public class RoomFactoryTest {
 
     @Test
     void testSuiteRoomFactory() {
-        RoomFactory factory = new SuiteRoomFactory();
+        IRoomFactory factory = new SuiteRoomFactory();
         Room room = factory.createRoom("301");
 
         assertEquals(RoomType.SUITE, room.getType());

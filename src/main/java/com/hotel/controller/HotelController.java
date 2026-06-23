@@ -4,9 +4,9 @@ import com.hotel.dto.RoomCreationRequest;
 import com.hotel.exception.HotelException;
 import com.hotel.model.Hotel;
 import com.hotel.model.Room;
-import com.hotel.patterns.factory.RoomFactory;
+import com.hotel.patterns.factory.IRoomFactory;
 import com.hotel.patterns.factory.RoomFactoryProvider;
-import com.hotel.repository.HotelRepository;
+import com.hotel.repository.IHotelRepository;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -31,10 +31,10 @@ public class HotelController {
 
     private static final Logger logger = Logger.getLogger(HotelController.class.getName());
 
-    private final HotelRepository hotelRepository;
+    private final IHotelRepository hotelRepository;
     private final RoomFactoryProvider roomFactoryProvider;
 
-    public HotelController(HotelRepository hotelRepository, RoomFactoryProvider roomFactoryProvider) {
+    public HotelController(IHotelRepository hotelRepository, RoomFactoryProvider roomFactoryProvider) {
         this.hotelRepository = hotelRepository;
         this.roomFactoryProvider = roomFactoryProvider;
     }
@@ -91,7 +91,7 @@ public class HotelController {
         Hotel hotel = hotelRepository.findById(id)
                 .orElseThrow(() -> new HotelException("Hotel não encontrado com ID: " + id));
 
-        RoomFactory factory = roomFactoryProvider.getFactory(request.getType());
+        IRoomFactory factory = roomFactoryProvider.getFactory(request.getType());
         Room room = factory.createRoom(request.getNumber());
         room.setHotel(hotel);
 

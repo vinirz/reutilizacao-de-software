@@ -2,6 +2,6 @@ package com.hotel.patterns.factory;
 
 import com.hotel.model.Room;
 
-public interface RoomFactory {
+public interface IRoomFactory {
     Room createRoom(String number);
 }

@@ -157,13 +157,13 @@ hotel-reservation/
     │   │   │   └── ReservationResponse.java       # DTO de saída para reserva
     │   │   ├── patterns/
     │   │   │   ├── factory/
-    │   │   │   │   ├── RoomFactory.java           # Interface de fábrica de quartos
+    │   │   │   │   ├── IRoomFactory.java           # Interface de fábrica de quartos
     │   │   │   │   ├── StandardRoomFactory.java   # Fábrica de quarto Standard
     │   │   │   │   ├── DeluxeRoomFactory.java     # Fábrica de quarto Deluxe
     │   │   │   │   ├── SuiteRoomFactory.java      # Fábrica de quarto Suite
     │   │   │   │   └── RoomFactoryProvider.java   # Provedor (sem switch, com Map)
     │   │   │   ├── decorator/
-    │   │   │   │   ├── ReservationDecorator.java  # Interface de decoração
+    │   │   │   │   ├── IReservationDecorator.java  # Interface de decoração
     │   │   │   │   ├── BaseReservation.java       # Classe base decorada
     │   │   │   │   ├── BreakfastDecorator.java    # Decorator: Café da manhã (+R$50)
     │   │   │   │   ├── ParkingDecorator.java      # Decorator: Estacionamento (+R$30)
@@ -174,7 +174,7 @@ hotel-reservation/
     │   │   │   │   ├── EmailNotificationListener.java # Listener de email
     │   │   │   │   └── SmsNotificationListener.java   # Listener de SMS
     │   │   │   ├── chain/
-    │   │   │   │   ├── ValidationHandler.java     # Interface de handler de validação
+    │   │   │   │   ├── IValidationHandler.java     # Interface de handler de validação
     │   │   │   │   ├── AbstractValidationHandler.java # Handler abstrato da cadeia
     │   │   │   │   ├── DateValidationHandler.java # Validador de datas
     │   │   │   │   ├── RoomAvailabilityHandler.java # Validador de disponibilidade
@@ -182,17 +182,17 @@ hotel-reservation/
     │   │   │   ├── adapter/
     │   │   │   │   ├── ExternalPaymentGateway.java # Gateway de pagamento simulado
     │   │   │   │   ├── StripePaymentAdapter.java  # Adaptador para gateway externo
-    │   │   │   │   └── PaymentService.java        # Interface interna do adaptador
+    │   │   │   │   └── IPaymentService.java        # Interface interna do adaptador
     │   │   │   ├── strategy/
-    │   │   │   │   ├── PricingStrategy.java       # Interface da estratégia de preço
+    │   │   │   │   ├── IPricingStrategy.java       # Interface da estratégia de preço
     │   │   │   │   ├── RegularPricingStrategy.java # Preço regular (dias de semana)
     │   │   │   │   ├── WeekendPricingStrategy.java # Preço com acréscimo (+20% fins de semana)
     │   │   │   │   └── PricingStrategyFactory.java # Fábrica de seleção de estratégia
     │   │   │   └── facade/
     │   │   │       └── ReservationFacade.java     # Fachada orquestradora (Ponto de Entrada)
     │   │   ├── repository/
-    │   │   │   ├── HotelRepository.java           # Repositório de hotéis
-    │   │   │   └── ReservationRepository.java     # Repositório de reservas
+    │   │   │   ├── IHotelRepository.java           # Repositório de hotéis
+    │   │   │   └── IReservationRepository.java     # Repositório de reservas
     │   │   ├── service/
     │   │   │   └── ReservationService.java        # Camada de serviço
     │   │   ├── exception/

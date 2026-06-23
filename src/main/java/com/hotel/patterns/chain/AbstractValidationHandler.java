@@ -2,12 +2,12 @@ package com.hotel.patterns.chain;
 
 import com.hotel.dto.ReservationRequest;
 
-public abstract class AbstractValidationHandler implements ValidationHandler {
+public abstract class AbstractValidationHandler implements IValidationHandler {
 
-    protected ValidationHandler next;
+    protected IValidationHandler next;
 
     @Override
-    public void setNext(ValidationHandler next) {
+    public void setNext(IValidationHandler next) {
         this.next = next;
     }
 

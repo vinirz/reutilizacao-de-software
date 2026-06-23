@@ -2,13 +2,13 @@ package com.hotel.patterns.decorator;
 
 import java.util.logging.Logger;
 
-public class ParkingDecorator implements ReservationDecorator {
+public class ParkingDecorator implements IReservationDecorator {
 
     private static final Logger logger = Logger.getLogger(ParkingDecorator.class.getName());
 
-    private final ReservationDecorator wrapped;
+    private final IReservationDecorator wrapped;
 
-    public ParkingDecorator(ReservationDecorator wrapped) {
+    public ParkingDecorator(IReservationDecorator wrapped) {
         this.wrapped = wrapped;
         logger.info("Adicionando serviço de estacionamento");
     }

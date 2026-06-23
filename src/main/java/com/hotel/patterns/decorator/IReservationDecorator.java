@@ -1,6 +1,6 @@
 package com.hotel.patterns.decorator;
 
-public interface ReservationDecorator {
+public interface IReservationDecorator {
     double getPrice();
     String getDescription();
 }

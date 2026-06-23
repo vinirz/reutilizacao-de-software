@@ -6,21 +6,21 @@ import com.hotel.exception.HotelException;
 import com.hotel.model.Hotel;
 import com.hotel.model.Reservation;
 import com.hotel.model.Room;
-import com.hotel.patterns.adapter.PaymentService;
+import com.hotel.patterns.adapter.IPaymentService;
 import com.hotel.patterns.chain.DateValidationHandler;
 import com.hotel.patterns.chain.PaymentValidationHandler;
 import com.hotel.patterns.chain.RoomAvailabilityHandler;
 import com.hotel.patterns.decorator.BaseReservation;
 import com.hotel.patterns.decorator.BreakfastDecorator;
 import com.hotel.patterns.decorator.ParkingDecorator;
-import com.hotel.patterns.decorator.ReservationDecorator;
+import com.hotel.patterns.decorator.IReservationDecorator;
 import com.hotel.patterns.decorator.SpaDecorator;
 
 import com.hotel.patterns.observer.ReservationEventPublisher;
-import com.hotel.patterns.strategy.PricingStrategy;
+import com.hotel.patterns.strategy.IPricingStrategy;
 import com.hotel.patterns.strategy.PricingStrategyFactory;
-import com.hotel.repository.HotelRepository;
-import com.hotel.repository.ReservationRepository;
+import com.hotel.repository.IHotelRepository;
+import com.hotel.repository.IReservationRepository;
 import jakarta.annotation.PostConstruct;
 import org.springframework.stereotype.Component;
 
@@ -40,23 +40,23 @@ public class ReservationFacade {
 
     private final PaymentValidationHandler paymentValidationHandler;
 
-    private final PaymentService paymentService;
+    private final IPaymentService paymentService;
 
     private final ReservationEventPublisher eventPublisher;
 
-    private final HotelRepository hotelRepository;
+    private final IHotelRepository hotelRepository;
 
-    private final ReservationRepository reservationRepository;
+    private final IReservationRepository reservationRepository;
 
     private final PricingStrategyFactory pricingStrategyFactory;
 
     public ReservationFacade(DateValidationHandler dateValidationHandler,
                              RoomAvailabilityHandler roomAvailabilityHandler,
                              PaymentValidationHandler paymentValidationHandler,
-                             PaymentService paymentService,
+                             IPaymentService paymentService,
                              ReservationEventPublisher eventPublisher,
-                             HotelRepository hotelRepository,
-                             ReservationRepository reservationRepository,
+                             IHotelRepository hotelRepository,
+                             IReservationRepository reservationRepository,
                              PricingStrategyFactory pricingStrategyFactory) {
         this.dateValidationHandler = dateValidationHandler;
         this.roomAvailabilityHandler = roomAvailabilityHandler;
@@ -90,13 +90,13 @@ public class ReservationFacade {
                         "Nenhum quarto disponível do tipo " + request.getRoomType() + " encontrado"));
 
         long numberOfNights = ChronoUnit.DAYS.between(request.getCheckIn(), request.getCheckOut());
-        PricingStrategy pricingStrategy = pricingStrategyFactory.getStrategy(request.getCheckIn());
+        IPricingStrategy pricingStrategy = pricingStrategyFactory.getStrategy(request.getCheckIn());
         double calculatedPrice = pricingStrategy.calculatePrice(
                 availableRoom.getPricePerNight(), numberOfNights, request.getCheckIn());
         logger.info("Estratégia utilizada: " + pricingStrategy.getStrategyName()
                 + " | Noites: " + numberOfNights + " | Preço calculado: R$" + calculatedPrice);
 
-        ReservationDecorator decoratedReservation = new BaseReservation(
+        IReservationDecorator decoratedReservation = new BaseReservation(
                 calculatedPrice, availableRoom.getDescription());
 
         List<String> extras = request.getExtras();

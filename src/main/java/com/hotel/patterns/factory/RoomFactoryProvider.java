@@ -11,7 +11,7 @@ import java.util.Optional;
 @Component
 public class RoomFactoryProvider {
 
-    private final Map<RoomType, RoomFactory> factories = new HashMap<>();
+    private final Map<RoomType, IRoomFactory> factories = new HashMap<>();
 
     public RoomFactoryProvider() {
         factories.put(RoomType.STANDARD, new StandardRoomFactory());
@@ -19,7 +19,7 @@ public class RoomFactoryProvider {
         factories.put(RoomType.SUITE, new SuiteRoomFactory());
     }
 
-    public RoomFactory getFactory(RoomType type) {
+    public IRoomFactory getFactory(RoomType type) {
         return Optional.ofNullable(factories.get(type))
                 .orElseThrow(() -> new HotelException("Tipo de quarto não encontrado: " + type));
     }

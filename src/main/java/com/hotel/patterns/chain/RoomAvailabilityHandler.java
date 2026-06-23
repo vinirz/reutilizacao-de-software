@@ -4,7 +4,7 @@ import com.hotel.dto.ReservationRequest;
 import com.hotel.exception.HotelException;
 import com.hotel.exception.RoomNotAvailableException;
 import com.hotel.model.Hotel;
-import com.hotel.repository.HotelRepository;
+import com.hotel.repository.IHotelRepository;
 import org.springframework.stereotype.Component;
 
 import java.util.logging.Logger;
@@ -14,9 +14,9 @@ public class RoomAvailabilityHandler extends AbstractValidationHandler {
 
     private static final Logger logger = Logger.getLogger(RoomAvailabilityHandler.class.getName());
 
-    private final HotelRepository hotelRepository;
+    private final IHotelRepository hotelRepository;
 
-    public RoomAvailabilityHandler(HotelRepository hotelRepository) {
+    public RoomAvailabilityHandler(IHotelRepository hotelRepository) {
         this.hotelRepository = hotelRepository;
     }
 

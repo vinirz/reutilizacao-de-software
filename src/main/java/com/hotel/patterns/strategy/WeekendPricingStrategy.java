@@ -4,7 +4,7 @@ import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.util.logging.Logger;
 
-public class WeekendPricingStrategy implements PricingStrategy {
+public class WeekendPricingStrategy implements IPricingStrategy {
 
     private static final Logger logger = Logger.getLogger(WeekendPricingStrategy.class.getName());
 

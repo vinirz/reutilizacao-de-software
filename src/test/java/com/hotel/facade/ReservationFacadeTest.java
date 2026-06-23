@@ -6,17 +6,17 @@ import com.hotel.model.Hotel;
 import com.hotel.model.Reservation;
 import com.hotel.model.Room;
 import com.hotel.model.RoomType;
-import com.hotel.patterns.adapter.PaymentService;
+import com.hotel.patterns.adapter.IPaymentService;
 import com.hotel.patterns.chain.DateValidationHandler;
 import com.hotel.patterns.chain.PaymentValidationHandler;
 import com.hotel.patterns.chain.RoomAvailabilityHandler;
 import com.hotel.patterns.facade.ReservationFacade;
 import com.hotel.patterns.observer.ReservationEventPublisher;
-import com.hotel.patterns.strategy.PricingStrategy;
+import com.hotel.patterns.strategy.IPricingStrategy;
 import com.hotel.patterns.strategy.PricingStrategyFactory;
 
-import com.hotel.repository.HotelRepository;
-import com.hotel.repository.ReservationRepository;
+import com.hotel.repository.IHotelRepository;
+import com.hotel.repository.IReservationRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -41,13 +41,13 @@ import static org.mockito.Mockito.*;
 class ReservationFacadeTest {
 
     @Mock
-    private HotelRepository hotelRepository;
+    private IHotelRepository hotelRepository;
 
     @Mock
-    private ReservationRepository reservationRepository;
+    private IReservationRepository reservationRepository;
 
     @Mock
-    private PaymentService paymentService;
+    private IPaymentService paymentService;
 
     @Mock
     private ReservationEventPublisher eventPublisher;
@@ -56,7 +56,7 @@ class ReservationFacadeTest {
     private PricingStrategyFactory pricingStrategyFactory;
 
     @Mock
-    private PricingStrategy pricingStrategy;
+    private IPricingStrategy pricingStrategy;
 
     @Mock
     private DateValidationHandler dateValidationHandler;

@@ -5,9 +5,9 @@ import com.hotel.dto.RoomCreationRequest;
 import com.hotel.model.Hotel;
 import com.hotel.model.Room;
 import com.hotel.model.RoomType;
-import com.hotel.patterns.factory.RoomFactory;
+import com.hotel.patterns.factory.IRoomFactory;
 import com.hotel.patterns.factory.RoomFactoryProvider;
-import com.hotel.repository.HotelRepository;
+import com.hotel.repository.IHotelRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
@@ -31,7 +31,7 @@ class HotelControllerTest {
     private MockMvc mockMvc;
 
     @Mock
-    private HotelRepository hotelRepository;
+    private IHotelRepository hotelRepository;
 
     @Mock
     private RoomFactoryProvider roomFactoryProvider;
@@ -61,7 +61,7 @@ class HotelControllerTest {
         room.setAvailable(true);
         room.setDescription("Quarto Standard Confortável");
 
-        RoomFactory roomFactory = mock(RoomFactory.class);
+        IRoomFactory roomFactory = mock(IRoomFactory.class);
 
         when(hotelRepository.findById(1L)).thenReturn(Optional.of(hotel));
         when(roomFactoryProvider.getFactory(RoomType.STANDARD)).thenReturn(roomFactory);

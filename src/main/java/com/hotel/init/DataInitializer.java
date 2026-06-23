@@ -3,7 +3,7 @@ package com.hotel.init;
 import com.hotel.model.Hotel;
 import com.hotel.model.Room;
 import com.hotel.model.RoomType;
-import com.hotel.repository.HotelRepository;
+import com.hotel.repository.IHotelRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
@@ -16,9 +16,9 @@ public class DataInitializer implements CommandLineRunner {
 
     private static final Logger logger = Logger.getLogger(DataInitializer.class.getName());
 
-    private final HotelRepository hotelRepository;
+    private final IHotelRepository hotelRepository;
 
-    public DataInitializer(HotelRepository hotelRepository) {
+    public DataInitializer(IHotelRepository hotelRepository) {
         this.hotelRepository = hotelRepository;
     }
 

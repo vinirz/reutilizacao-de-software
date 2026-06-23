@@ -1,6 +1,6 @@
 package com.hotel.patterns.decorator;
 
-public class BaseReservation implements ReservationDecorator {
+public class BaseReservation implements IReservationDecorator {
 
     private final double basePrice;
 

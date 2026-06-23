@@ -2,7 +2,7 @@ package com.hotel.patterns.strategy;
 
 import java.time.LocalDate;
 
-public interface PricingStrategy {
+public interface IPricingStrategy {
 
     double calculatePrice(double basePrice, long numberOfNights, LocalDate checkIn);
 

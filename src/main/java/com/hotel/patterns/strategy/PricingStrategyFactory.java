@@ -11,7 +11,7 @@ public class PricingStrategyFactory {
 
     private static final Logger logger = Logger.getLogger(PricingStrategyFactory.class.getName());
 
-    public PricingStrategy getStrategy(LocalDate checkIn) {
+    public IPricingStrategy getStrategy(LocalDate checkIn) {
         DayOfWeek dayOfWeek = checkIn.getDayOfWeek();
 
         if (dayOfWeek == DayOfWeek.SATURDAY || dayOfWeek == DayOfWeek.SUNDAY) {
