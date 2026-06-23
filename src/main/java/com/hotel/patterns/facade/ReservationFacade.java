@@ -29,40 +29,27 @@ import java.util.List;
 import java.util.UUID;
 import java.util.logging.Logger;
 
-
 @Component
 public class ReservationFacade {
 
     private static final Logger logger = Logger.getLogger(ReservationFacade.class.getName());
 
-    
-
-
-    
     private final DateValidationHandler dateValidationHandler;
 
-    
     private final RoomAvailabilityHandler roomAvailabilityHandler;
 
-    
     private final PaymentValidationHandler paymentValidationHandler;
 
-    
     private final PaymentService paymentService;
 
-    
     private final ReservationEventPublisher eventPublisher;
 
-    
     private final HotelRepository hotelRepository;
 
-    
     private final ReservationRepository reservationRepository;
 
-    
     private final PricingStrategyFactory pricingStrategyFactory;
 
-    
     public ReservationFacade(DateValidationHandler dateValidationHandler,
                              RoomAvailabilityHandler roomAvailabilityHandler,
                              PaymentValidationHandler paymentValidationHandler,
@@ -81,7 +68,6 @@ public class ReservationFacade {
         this.pricingStrategyFactory = pricingStrategyFactory;
     }
 
-    
     @PostConstruct
     public void setupValidationChain() {
         dateValidationHandler.setNext(roomAvailabilityHandler);
@@ -89,17 +75,11 @@ public class ReservationFacade {
         logger.info("Cadeia de validação configurada: Datas → Disponibilidade → Pagamento");
     }
 
-    
     public ReservationResponse createReservation(ReservationRequest request) {
         logger.info("Iniciando processo de reserva para: " + request.getGuestName());
 
-        
         dateValidationHandler.validate(request);
 
-        
-
-
-        
         Hotel hotel = hotelRepository.findById(request.getHotelId())
                 .orElseThrow(() -> new HotelException("Hotel não encontrado com ID: " + request.getHotelId()));
 
@@ -109,7 +89,6 @@ public class ReservationFacade {
                 .orElseThrow(() -> new HotelException(
                         "Nenhum quarto disponível do tipo " + request.getRoomType() + " encontrado"));
 
-        
         long numberOfNights = ChronoUnit.DAYS.between(request.getCheckIn(), request.getCheckOut());
         PricingStrategy pricingStrategy = pricingStrategyFactory.getStrategy(request.getCheckIn());
         double calculatedPrice = pricingStrategy.calculatePrice(
@@ -117,7 +96,6 @@ public class ReservationFacade {
         logger.info("Estratégia utilizada: " + pricingStrategy.getStrategyName()
                 + " | Noites: " + numberOfNights + " | Preço calculado: R$" + calculatedPrice);
 
-        
         ReservationDecorator decoratedReservation = new BaseReservation(
                 calculatedPrice, availableRoom.getDescription());
 
@@ -140,12 +118,10 @@ public class ReservationFacade {
             }
         }
 
-        
         String reservationId = generateReservationId();
         paymentService.processPayment(reservationId, decoratedReservation.getPrice(),
                 request.getPaymentMethod());
 
-        
         Reservation reservation = new Reservation();
         reservation.setReservationId(reservationId);
         reservation.setGuestName(request.getGuestName());
@@ -165,11 +141,9 @@ public class ReservationFacade {
         logger.info("Reserva criada com sucesso: " + reservationId
                 + " | Preço total: R$" + decoratedReservation.getPrice());
 
-        
         eventPublisher.publishReservationEvent(reservationId, request.getGuestName(),
                 request.getGuestEmail(), "CONFIRMED");
 
-        
         return new ReservationResponse(
                 reservationId,
                 request.getGuestName(),
@@ -181,42 +155,34 @@ public class ReservationFacade {
         );
     }
 
-    
     public Reservation cancelReservation(Long id) {
         logger.info("Iniciando cancelamento da reserva com ID: " + id);
 
-        
         Reservation reservation = reservationRepository.findById(id)
                 .orElseThrow(() -> new HotelException("Reserva não encontrada com ID: " + id));
 
-        
         reservation.setStatus("CANCELLED");
 
-        
         Room room = reservation.getRoom();
         if (room != null) {
             room.setAvailable(true);
         }
 
-        
         reservationRepository.save(reservation);
 
         logger.info("Reserva cancelada com sucesso: " + reservation.getReservationId());
 
-        
         eventPublisher.publishReservationEvent(reservation.getReservationId(),
                 reservation.getGuestName(), reservation.getGuestEmail(), "CANCELLED");
 
         return reservation;
     }
 
-    
     public Reservation findReservation(Long id) {
         return reservationRepository.findById(id)
                 .orElseThrow(() -> new HotelException("Reserva não encontrada com ID: " + id));
     }
 
-    
     private String generateReservationId() {
         return "RES-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase();
     }

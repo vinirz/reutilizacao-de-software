@@ -9,46 +9,33 @@ import jakarta.validation.constraints.NotNull;
 import java.time.LocalDate;
 import java.util.List;
 
-
 public class ReservationRequest {
 
-    
     @NotNull
     private Long hotelId;
 
-    
     @NotNull
     private RoomType roomType;
 
-    
     @NotBlank
     private String guestName;
 
-    
     @NotBlank
     @Email
     private String guestEmail;
 
-    
     @NotNull
     @FutureOrPresent
     private LocalDate checkIn;
 
-    
     @NotNull
     @Future
     private LocalDate checkOut;
 
-    
     private List<String> extras;
 
-    
     @NotBlank
     private String paymentMethod;
-
-    
-    
-    
 
     public Long getHotelId() {
         return hotelId;

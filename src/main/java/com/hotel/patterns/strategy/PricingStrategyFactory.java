@@ -6,13 +6,11 @@ import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.util.logging.Logger;
 
-
 @Component
 public class PricingStrategyFactory {
 
     private static final Logger logger = Logger.getLogger(PricingStrategyFactory.class.getName());
 
-    
     public PricingStrategy getStrategy(LocalDate checkIn) {
         DayOfWeek dayOfWeek = checkIn.getDayOfWeek();
 

@@ -7,14 +7,13 @@ import com.hotel.patterns.factory.*;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
-
 public class RoomFactoryTest {
 
     @Test
     void testStandardRoomFactory() {
         RoomFactory factory = new StandardRoomFactory();
         Room room = factory.createRoom("101");
-        
+
         assertEquals(RoomType.STANDARD, room.getType());
         assertEquals(150.00, room.getPricePerNight());
         assertTrue(room.isAvailable());
@@ -25,7 +24,7 @@ public class RoomFactoryTest {
     void testDeluxeRoomFactory() {
         RoomFactory factory = new DeluxeRoomFactory();
         Room room = factory.createRoom("201");
-        
+
         assertEquals(RoomType.DELUXE, room.getType());
         assertEquals(250.00, room.getPricePerNight());
         assertTrue(room.isAvailable());
@@ -35,7 +34,7 @@ public class RoomFactoryTest {
     void testSuiteRoomFactory() {
         RoomFactory factory = new SuiteRoomFactory();
         Room room = factory.createRoom("301");
-        
+
         assertEquals(RoomType.SUITE, room.getType());
         assertEquals(500.00, room.getPricePerNight());
         assertTrue(room.isAvailable());
@@ -44,7 +43,7 @@ public class RoomFactoryTest {
     @Test
     void testRoomFactoryProvider() {
         RoomFactoryProvider provider = new RoomFactoryProvider();
-        
+
         assertNotNull(provider.getFactory(RoomType.STANDARD));
         assertNotNull(provider.getFactory(RoomType.DELUXE));
         assertNotNull(provider.getFactory(RoomType.SUITE));
@@ -53,7 +52,7 @@ public class RoomFactoryTest {
     @Test
     void testRoomFactoryProviderInvalidType() {
         RoomFactoryProvider provider = new RoomFactoryProvider();
-        
+
         assertThrows(HotelException.class, () -> {
             provider.getFactory(null);
         });

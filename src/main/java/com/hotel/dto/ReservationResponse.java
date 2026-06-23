@@ -2,35 +2,25 @@ package com.hotel.dto;
 
 import java.time.LocalDate;
 
-
 public class ReservationResponse {
 
-    
     private String reservationId;
 
-    
     private String guestName;
 
-    
     private String roomDescription;
 
-    
     private double totalPrice;
 
-    
     private LocalDate checkIn;
 
-    
     private LocalDate checkOut;
 
-    
     private String status;
 
-    
     public ReservationResponse() {
     }
 
-    
     public ReservationResponse(String reservationId, String guestName, String roomDescription,
                                double totalPrice, LocalDate checkIn, LocalDate checkOut,
                                String status) {
@@ -42,10 +32,6 @@ public class ReservationResponse {
         this.checkOut = checkOut;
         this.status = status;
     }
-
-    
-    
-    
 
     public String getReservationId() {
         return reservationId;

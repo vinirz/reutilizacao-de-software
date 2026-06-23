@@ -24,7 +24,6 @@ import java.util.List;
 import java.util.logging.Logger;
 import java.util.stream.Collectors;
 
-
 @RestController
 @RequestMapping("/api/hotels")
 @Tag(name = "Hotéis", description = "Operações de consulta de hotéis e quartos")
@@ -32,7 +31,6 @@ public class HotelController {
 
     private static final Logger logger = Logger.getLogger(HotelController.class.getName());
 
-    
     private final HotelRepository hotelRepository;
     private final RoomFactoryProvider roomFactoryProvider;
 
@@ -41,7 +39,6 @@ public class HotelController {
         this.roomFactoryProvider = roomFactoryProvider;
     }
 
-    
     @GetMapping
     @Operation(summary = "Listar todos os hotéis", description = "Retorna a lista completa de hotéis cadastrados")
     public ResponseEntity<List<Hotel>> getAllHotels() {
@@ -50,7 +47,6 @@ public class HotelController {
         return ResponseEntity.ok(hotels);
     }
 
-    
     @GetMapping("/{id}/rooms")
     @Operation(summary = "Listar quartos de um hotel", description = "Retorna todos os quartos de um hotel específico")
     public ResponseEntity<List<Room>> getRooms(@PathVariable Long id) {
@@ -62,7 +58,6 @@ public class HotelController {
         return ResponseEntity.ok(hotel.getRooms());
     }
 
-    
     @GetMapping("/{id}/rooms/available")
     @Operation(summary = "Listar quartos disponíveis",
                description = "Retorna os quartos disponíveis de um hotel para o período informado")
@@ -77,7 +72,6 @@ public class HotelController {
         Hotel hotel = hotelRepository.findById(id)
                 .orElseThrow(() -> new HotelException("Hotel não encontrado com ID: " + id));
 
-        
         List<Room> availableRooms = hotel.getRooms().stream()
                 .filter(Room::isAvailable)
                 .collect(Collectors.toList());

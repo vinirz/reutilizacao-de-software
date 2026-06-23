@@ -20,7 +20,6 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.Map;
 import java.util.logging.Logger;
 
-
 @RestController
 @RequestMapping("/api/reservations")
 @Tag(name = "Reservas", description = "Operações de criação, consulta e cancelamento de reservas")
@@ -28,15 +27,12 @@ public class ReservationController {
 
     private static final Logger logger = Logger.getLogger(ReservationController.class.getName());
 
-    
     private final ReservationService reservationService;
 
-    
     public ReservationController(ReservationService reservationService) {
         this.reservationService = reservationService;
     }
 
-    
     @PostMapping
     @Operation(summary = "Criar uma nova reserva",
                description = "Cria uma reserva com validação, cálculo de preço e processamento de pagamento")
@@ -48,7 +44,6 @@ public class ReservationController {
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
-    
     @GetMapping("/{id}")
     @Operation(summary = "Buscar reserva por ID", description = "Retorna os detalhes de uma reserva específica")
     public ResponseEntity<Reservation> getReservation(@PathVariable Long id) {
@@ -57,7 +52,6 @@ public class ReservationController {
         return ResponseEntity.ok(reservation);
     }
 
-    
     @DeleteMapping("/{id}")
     @Operation(summary = "Cancelar uma reserva", description = "Cancela a reserva e libera o quarto para novas reservas")
     public ResponseEntity<Map<String, String>> cancelReservation(@PathVariable Long id) {

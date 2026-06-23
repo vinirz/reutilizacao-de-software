@@ -9,32 +9,26 @@ import org.springframework.stereotype.Component;
 
 import java.util.logging.Logger;
 
-
 @Component
 public class RoomAvailabilityHandler extends AbstractValidationHandler {
 
     private static final Logger logger = Logger.getLogger(RoomAvailabilityHandler.class.getName());
 
-    
     private final HotelRepository hotelRepository;
 
-    
     public RoomAvailabilityHandler(HotelRepository hotelRepository) {
         this.hotelRepository = hotelRepository;
     }
 
-    
     @Override
     public void validate(ReservationRequest request) {
         if (request.getHotelId() == null) {
             throw new HotelException("O ID do hotel é obrigatório");
         }
 
-        
         Hotel hotel = hotelRepository.findById(request.getHotelId())
                 .orElseThrow(() -> new HotelException("Hotel não encontrado com ID: " + request.getHotelId()));
 
-        
         boolean hasAvailableRoom = hotel.getRooms().stream()
                 .anyMatch(room -> room.getType() == request.getRoomType() && room.isAvailable());
 
@@ -45,7 +39,6 @@ public class RoomAvailabilityHandler extends AbstractValidationHandler {
 
         logger.info("Validação de disponibilidade: OK");
 
-        
         validateNext(request);
     }
 }

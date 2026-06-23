@@ -11,26 +11,20 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Logger;
 
-
 @Component
 public class DataInitializer implements CommandLineRunner {
 
     private static final Logger logger = Logger.getLogger(DataInitializer.class.getName());
 
-    
     private final HotelRepository hotelRepository;
 
-    
     public DataInitializer(HotelRepository hotelRepository) {
         this.hotelRepository = hotelRepository;
     }
 
-    
     @Override
     public void run(String... args) {
-        
-        
-        
+
         Hotel hotel1 = new Hotel();
         hotel1.setName("Hotel Sunrise");
         hotel1.setCity("São Paulo");
@@ -66,9 +60,6 @@ public class DataInitializer implements CommandLineRunner {
 
         hotel1.setRooms(rooms1);
 
-        
-        
-        
         Hotel hotel2 = new Hotel();
         hotel2.setName("Hotel Moonlight");
         hotel2.setCity("Rio de Janeiro");
@@ -104,7 +95,6 @@ public class DataInitializer implements CommandLineRunner {
 
         hotel2.setRooms(rooms2);
 
-        
         hotelRepository.save(hotel1);
         hotelRepository.save(hotel2);
 

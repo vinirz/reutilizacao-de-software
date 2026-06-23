@@ -8,49 +8,36 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import java.time.LocalDate;
 
-
 @Entity
 public class Reservation {
 
-    
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    
     private String reservationId;
 
-    
     private String guestName;
 
-    
     private String guestEmail;
 
-    
     private LocalDate checkIn;
 
-    
     private LocalDate checkOut;
 
-    
     private double totalPrice;
 
-    
     private String roomDescription;
 
-    
     private String status;
 
-    
     @ManyToOne
     @JoinColumn(name = "room_id")
     private Room room;
 
-    
     public Reservation() {
     }
 
-    
     public Reservation(String reservationId, String guestName, String guestEmail,
                        LocalDate checkIn, LocalDate checkOut, double totalPrice,
                        String roomDescription, String status, Room room) {
@@ -64,10 +51,6 @@ public class Reservation {
         this.status = status;
         this.room = room;
     }
-
-    
-    
-    
 
     public Long getId() {
         return id;

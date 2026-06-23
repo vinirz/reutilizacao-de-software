@@ -7,13 +7,11 @@ import org.springframework.stereotype.Component;
 import java.time.LocalDate;
 import java.util.logging.Logger;
 
-
 @Component
 public class DateValidationHandler extends AbstractValidationHandler {
 
     private static final Logger logger = Logger.getLogger(DateValidationHandler.class.getName());
 
-    
     @Override
     public void validate(ReservationRequest request) {
         if (request.getCheckIn() == null) {
@@ -34,7 +32,6 @@ public class DateValidationHandler extends AbstractValidationHandler {
 
         logger.info("Validação de datas: OK");
 
-        
         validateNext(request);
     }
 }

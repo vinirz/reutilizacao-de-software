@@ -10,42 +10,32 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 
-
 @Entity
 public class Room {
 
-    
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    
     private String number;
 
-    
     @Enumerated(EnumType.STRING)
     private RoomType type;
 
-    
     private double pricePerNight;
 
-    
     private boolean available;
 
-    
     private String description;
 
-    
     @ManyToOne
     @JoinColumn(name = "hotel_id")
     @JsonIgnore
     private Hotel hotel;
 
-    
     public Room() {
     }
 
-    
     public Room(String number, RoomType type, double pricePerNight, boolean available,
                 String description, Hotel hotel) {
         this.number = number;
@@ -55,10 +45,6 @@ public class Room {
         this.description = description;
         this.hotel = hotel;
     }
-
-    
-    
-    
 
     public Long getId() {
         return id;

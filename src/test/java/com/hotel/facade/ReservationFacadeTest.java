@@ -37,7 +37,6 @@ import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;
 
-
 @ExtendWith(MockitoExtension.class)
 class ReservationFacadeTest {
 
@@ -68,22 +67,18 @@ class ReservationFacadeTest {
     @Mock
     private RoomAvailabilityHandler roomAvailabilityHandler;
 
-
-
     @InjectMocks
     private ReservationFacade reservationFacade;
 
-    
     @BeforeEach
     void setUp() {
-        
+
         reservationFacade.setupValidationChain();
     }
 
-    
     @Test
     void testCreateReservation() {
-        
+
         Hotel hotel = new Hotel();
         hotel.setId(1L);
         hotel.setName("Hotel Sunrise");
@@ -102,7 +97,6 @@ class ReservationFacadeTest {
         rooms.add(room);
         hotel.setRooms(rooms);
 
-        
         ReservationRequest request = new ReservationRequest();
         request.setHotelId(1L);
         request.setRoomType(RoomType.STANDARD);
@@ -113,41 +107,33 @@ class ReservationFacadeTest {
         request.setPaymentMethod("CREDIT_CARD");
         request.setExtras(List.of("BREAKFAST"));
 
-        
-
         when(hotelRepository.findById(1L)).thenReturn(Optional.of(hotel));
         when(pricingStrategyFactory.getStrategy(any(LocalDate.class))).thenReturn(pricingStrategy);
         when(pricingStrategy.calculatePrice(eq(150.00), anyLong(), any(LocalDate.class))).thenReturn(450.00);
         when(paymentService.processPayment(anyString(), anyDouble(), eq("CREDIT_CARD"))).thenReturn(true);
 
-        
         when(reservationRepository.save(any(Reservation.class))).thenAnswer(invocation -> {
             Reservation saved = invocation.getArgument(0);
             saved.setId(1L);
             return saved;
         });
 
-        
         ReservationResponse response = reservationFacade.createReservation(request);
 
-        
         assertNotNull(response, "A resposta não deve ser nula");
         assertNotNull(response.getReservationId(), "O ID da reserva não deve ser nulo");
         assertEquals("João Silva", response.getGuestName(), "O nome do hóspede deve ser João Silva");
         assertEquals("CONFIRMED", response.getStatus(), "O status deve ser CONFIRMED");
 
-        
         verify(reservationRepository).save(any(Reservation.class));
 
-        
         verify(eventPublisher).publishReservationEvent(
                 anyString(), eq("João Silva"), eq("joao@email.com"), eq("CONFIRMED"));
     }
 
-    
     @Test
     void testCancelReservation() {
-        
+
         Room room = new Room();
         room.setId(1L);
         room.setNumber("101");
@@ -164,10 +150,8 @@ class ReservationFacadeTest {
         when(reservationRepository.findById(1L)).thenReturn(Optional.of(reservation));
         when(reservationRepository.save(any(Reservation.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
-        
         Reservation cancelled = reservationFacade.cancelReservation(1L);
 
-        
         assertNotNull(cancelled);
         assertEquals("CANCELLED", cancelled.getStatus());
         assertTrue(room.isAvailable(), "O quarto deve ser marcado como disponível");
@@ -175,20 +159,17 @@ class ReservationFacadeTest {
         verify(eventPublisher).publishReservationEvent("RES-TEST1234", "João Silva", "joao@email.com", "CANCELLED");
     }
 
-    
     @Test
     void testFindReservation() {
-        
+
         Reservation reservation = new Reservation();
         reservation.setId(1L);
         reservation.setReservationId("RES-TEST1234");
 
         when(reservationRepository.findById(1L)).thenReturn(Optional.of(reservation));
 
-        
         Reservation found = reservationFacade.findReservation(1L);
 
-        
         assertNotNull(found);
         assertEquals("RES-TEST1234", found.getReservationId());
     }
